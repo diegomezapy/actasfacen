@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Actas FACEN – Tablero</title>
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root{--header-h:56px;}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#0b1020;color:#eaf0ff}
+    a{color:#2ee6c5;text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#121a33;border-bottom:1px solid #1e2a55;position:sticky;top:0;z-index:10}
+    header .title{font-weight:600;letter-spacing:.2px}
+    header .actions{display:flex;gap:8px}
+    .btn{background:#16214a;border:1px solid #26346b;color:#9fb0ff;padding:8px 12px;border-radius:10px}
+    .btn.primary{background:linear-gradient(180deg,#7aa2ff,#6186f7);border:none;color:#fff}
+    main{height:calc((var(--vh,1vh) * 100) - var(--header-h));}
+    #frame{width:100%;height:100%;border:0;border-radius:0;display:block;background:#0c1430}
+    .spinner{position:absolute;inset:var(--header-h) 0 0 0;display:flex;align-items:center;justify-content:center}
+    .spinner .dot{width:12px;height:12px;border-radius:50%;margin:6px;background:#7aa2ff;animation:bounce 0.9s infinite alternate}
+    .spinner .dot:nth-child(2){animation-delay:.15s}
+    .spinner .dot:nth-child(3){animation-delay:.3s}
+    @keyframes bounce{to{transform:translateY(-9px);opacity:.6}}
+    .fallback{position:absolute;inset:var(--header-h) 0 0 0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
+    .fallback .panel{background:#121a33;border:1px solid #26346b;border-radius:14px;padding:20px;max-width:680px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">Actas FACEN — Tablero</div>
+    <div class="actions">
+      <a class="btn" href="https://github.com/diegomezapy/facenactas" target="_blank" rel="noopener">Repositorio</a>
+      <a class="btn primary" href="https://script.google.com/macros/s/AKfycbz-1RqtDJI-7f8XsduhSb28T8greD8XtewdUN08Q8M7hq8GjTeQyOOXqikK5MBEmTKX/exec" target="_blank" rel="noopener">Abrir en pestaña nueva</a>
+    </div>
+  </header>
+
+  <main>
+    <iframe
+      id="frame"
+      title="Tablero Actas FACEN"
+      src="https://script.google.com/macros/s/AKfycbz-1RqtDJI-7f8XsduhSb28T8greD8XtewdUN08Q8M7hq8GjTeQyOOXqikK5MBEmTKX/exec"
+      loading="eager"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+
+    <div class="spinner" id="spinner" aria-hidden="true">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+
+    <div class="fallback" id="fallback">
+      <div class="panel">
+        <h3>Si el tablero no aparece…</h3>
+        <p>Tu navegador puede estar bloqueando el contenido embebido. Abre el tablero directamente:</p>
+        <p>
+          <a class="btn primary" href="https://script.google.com/macros/s/AKfycbz-1RqtDJI-7f8XsduhSb28T8greD8XtewdUN08Q8M7hq8GjTeQyOOXqikK5MBEmTKX/exec" target="_blank" rel="noopener">Abrir tablero</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <noscript>
+    <div class="fallback" style="display:flex">
+      <div class="panel">
+        <p>Este sitio necesita JavaScript para mostrar el tablero embebido.</p>
+        <p><a class="btn primary" href="https://script.google.com/macros/s/AKfycbz-1RqtDJI-7f8XsduhSb28T8greD8XtewdUN08Q8M7hq8GjTeQyOOXqikK5MBEmTKX/exec" target="_blank" rel="noopener">Abrir tablero</a></p>
+      </div>
+    </div>
+  </noscript>
+
+  <script>
+    // Ajuste de altura real en móviles (100vh bug)
+    function setVHVar(){
+      const vh = window.innerHeight * 0.01;
+      document.documentElement.style.setProperty('--vh', `${vh}px`);
+    }
+    setVHVar(); window.addEventListener('resize', setVHVar);
+
+    // Quita spinner al cargar el iframe; si tarda, muestra fallback
+    const iframe = document.getElementById('frame');
+    const spinner = document.getElementById('spinner');
+    const fallback = document.getElementById('fallback');
+
+    let done = false;
+    const timeout = setTimeout(() => {
+      if (!done) {
+        spinner.style.display = 'none';
+        fallback.style.display = 'flex';
+      }
+    }, 8000);
+
+    iframe.addEventListener('load', () => {
+      done = true;
+      clearTimeout(timeout);
+      spinner.style.display = 'none';
+      fallback.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
